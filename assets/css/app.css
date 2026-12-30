@@ -1,0 +1,185 @@
+/* Shared by every page: colour fields, header, buttons, forms and the order tracker.
+   Everything is derived from the FMS tokens in fms.css, so a new theme reaches all of it. */
+@view-transition { navigation: auto; }
+
+:root {
+  /* The three colour fields of the brand. On each one, .on-sky and .on-deep hand the FMS components matching tokens. */
+  --sky: var(--fms-brand);
+  --on-sky: var(--fms-on-brand);
+  --sky-action: var(--fms-on-brand);
+  --on-sky-action: var(--fms-brand);
+  --deep: color-mix(in oklab, var(--fms-brand) 30%, #0a0c12);
+  --on-deep: color-mix(in oklab, var(--fms-brand) 7%, white);
+  --deep-action: color-mix(in oklab, var(--fms-brand) 46%, white);
+  --pale: color-mix(in oklab, var(--fms-brand-soft) 55%, var(--fms-surface));
+  --night: 0;
+  --gutter: clamp(18px, 4.4vw, 60px);
+  --wide: 1240px;
+}
+:root[data-theme="dark"] {
+  --sky: var(--fms-on-brand);
+  --on-sky: var(--fms-ink);
+  --sky-action: var(--fms-brand);
+  --on-sky-action: var(--fms-on-brand);
+  --deep: color-mix(in oklab, var(--fms-surface) 72%, black);
+  --on-deep: var(--fms-ink);
+  --deep-action: var(--fms-brand);
+  --pale: var(--fms-subtle);
+  --night: 1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sky: var(--fms-on-brand);
+    --on-sky: var(--fms-ink);
+    --sky-action: var(--fms-brand);
+    --on-sky-action: var(--fms-on-brand);
+    --deep: color-mix(in oklab, var(--fms-surface) 72%, black);
+    --on-deep: var(--fms-ink);
+    --deep-action: var(--fms-brand);
+    --pale: var(--fms-subtle);
+    --night: 1;
+  }
+}
+.on-sky, .on-deep {
+  --fms-brand: var(--action);
+  --fms-on-brand: var(--on-action);
+  --fms-ink: var(--text);
+  --fms-muted: var(--quiet);
+  --fms-line: color-mix(in oklab, var(--text) 30%, var(--field));
+  --fms-surface: var(--field);
+  --fms-subtle: color-mix(in oklab, var(--text) 13%, var(--field));
+  --fms-brand-soft: color-mix(in oklab, var(--text) 18%, var(--field));
+  --fms-brand-text: var(--text);
+  background: var(--field);
+  color: var(--text);
+}
+/* White on some brand colors only just reaches 4.5:1, so quiet text there is not dimmed. */
+.on-sky { --field: var(--sky); --text: var(--on-sky); --quiet: var(--on-sky); --action: var(--sky-action); --on-action: var(--on-sky-action); }
+.on-deep { --field: var(--deep); --text: var(--on-deep); --quiet: color-mix(in oklab, var(--on-deep) 80%, var(--deep)); --action: var(--deep-action); --on-action: var(--deep); }
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+h1, h2 { font-weight: 800; letter-spacing: -.045em; line-height: .98; text-wrap: balance; }
+h1 { font-size: clamp(46px, 6.6vw, 100px); line-height: .92; }
+h2 { font-size: clamp(34px, 4.5vw, 62px); }
+a { color: inherit; }
+img, svg, canvas { display: block; }
+button, input, textarea, select { font: inherit; }
+code, pre { font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace; }
+:focus-visible { outline: 3px solid var(--fms-brand-text); outline-offset: 3px; border-radius: 6px; }
+[hidden] { display: none !important; }
+.icon, [data-icon] { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+[data-icon] { display: inline-block; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; z-index: 100; left: 12px; top: 12px; padding: 12px 18px; border-radius: var(--fms-radius); background: var(--fms-ink); color: var(--fms-surface); font-weight: 700; transform: translateY(-90px); }
+.skip:focus { transform: none; }
+.notice { max-width: 640px; margin: 0 auto; padding: 12vh var(--gutter); }
+.notice h1 { font-size: 44px; margin-bottom: 18px; }
+.notice pre { margin-top: 18px; padding: 18px; border-radius: var(--fms-radius); background: var(--fms-subtle); overflow-x: auto; }
+
+/* ---------- FMS components stretched to the column they sit in ---------- */
+:is(.fms-fields, .fms-pass, .fms-otp, .fms-area, .fms-select, .fms-rupiah, .fms-switches, .fms-plans, .fms-slider, .fms-fold, .fms-track, .fms-tabs, .fms-bars, .fms-table) { width: 100%; }
+.fms-button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; white-space: nowrap; }
+.fms-button .icon { width: 21px; height: 21px; margin: 0 8px 0 -5px; }
+.fms-button[aria-busy="true"] { opacity: .6; cursor: progress; }
+.fms-async { width: 100%; max-width: 100%; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.icon-button { display: inline-grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: var(--fms-radius); background: none; color: inherit; cursor: pointer; transition: background .2s, transform var(--fms-dur) var(--fms-spring); }
+.icon-button:hover { background: color-mix(in oklab, currentColor 12%, transparent); }
+.icon-button:active { transform: scale(.88); transition-duration: 90ms; }
+.link { padding: 0; border: 0; background: none; color: var(--fms-brand-text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* ---------- header ---------- */
+.top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 28px; height: 76px; padding: 0 max(var(--gutter), (100% - var(--wide)) / 2); view-transition-name: top; }
+.top-links { display: flex; gap: 4px; margin-left: auto; }
+.top-links a { display: flex; align-items: center; height: 44px; padding: 0 14px; border-radius: var(--fms-radius); font-weight: 700; font-size: 16px; text-decoration: none; }
+.top-links a:hover { background: var(--fms-subtle); }
+.top-side { display: flex; align-items: center; gap: 6px; }
+.top .fms-sheet { background: var(--sheet, #fff); }
+.logo { display: inline-flex; align-items: center; border-radius: 6px; color: inherit; text-decoration: none; }
+.logo svg { width: 88px; height: 34px; fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.logo .logo-peg { fill: currentColor; stroke: none; }
+.logo .logo-spring { fill: #ffc527; stroke: none; }
+.logo.is-text svg { display: none; }
+.logo.is-text::before { content: attr(data-name); font-size: 27px; font-weight: 800; letter-spacing: -.045em; }
+
+/* ---------- forms ---------- */
+.is-error > p, .form-error { color: var(--fms-danger); font-weight: 600; }
+.form-error { padding: 14px 17px; border-radius: var(--fms-radius); background: color-mix(in oklab, var(--fms-danger) 12%, var(--fms-surface)); }
+[data-field] > p { font-size: 14px; line-height: 1.45; }
+[data-field] > p:empty { display: none; }
+legend, .label { padding: 0; margin-bottom: 10px; font-weight: 700; }
+fieldset[data-field] > p, .order-weight > p { margin-top: 8px; color: var(--fms-muted); }
+fieldset.is-error > p { color: var(--fms-danger); }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pills label { position: relative; display: grid; place-items: center; min-height: 48px; padding: 6px 16px; border-radius: var(--fms-radius); box-shadow: inset 0 0 0 2px var(--fms-line); font-weight: 700; font-size: 15px; line-height: 1.2; text-align: center; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s, transform var(--fms-dur) var(--fms-spring); }
+.pills small { display: block; font-weight: 500; font-size: 13px; color: var(--fms-muted); }
+.pills input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pills label:active { transform: scale(.94); }
+.pills label:has(:checked) { background: var(--fms-brand); color: var(--fms-on-brand); box-shadow: none; }
+.pills label:has(:checked) small { color: inherit; }
+.pills label:has(:focus-visible) { outline: 3px solid var(--fms-brand-text); outline-offset: 3px; }
+.pills label:has(:disabled) { opacity: .42; cursor: not-allowed; }
+
+.stack { display: grid; gap: 14px; }
+.stack .fms-button { justify-self: start; margin-top: 4px; }
+.fms-pass.is-plain + p { margin: 8px 0 0; }
+.fms-pass.is-plain + p:empty { display: none; }
+/* Pages behind a sign-in stay blank until the session is checked, so nothing private flashes by. */
+.guarded { visibility: hidden; }
+[data-ready] .guarded { visibility: visible; }
+
+/* ---------- order tracker: a garment on a line with five pegs ---------- */
+.rope { --step: 20%; position: relative; height: 212px; }
+.rope-line { position: absolute; left: 0; top: 14px; width: 100%; height: 20px; overflow: visible; }
+.rope-line path { fill: none; stroke: currentColor; stroke-width: 2.6; vector-effect: non-scaling-stroke; }
+.rope-cloth { position: absolute; z-index: 1; left: calc(var(--at) * var(--step) + var(--step) / 2); top: 21px; width: 0; height: 0; transition: left calc(var(--fms-dur) * 1.6) var(--fms-spring); }
+.rope-cloth img { position: absolute; left: 0; width: auto; height: 104px; max-width: none; transform: translateX(-50%); transform-origin: 50% 0; animation: rope-breeze 4.2s ease-in-out infinite alternate; filter: brightness(calc(1 - var(--night) * .12)); }
+.rope-cloth.is-moving img { animation: rope-swing 1.6s cubic-bezier(.3, .6, .4, 1), rope-breeze 4.2s 1.6s ease-in-out infinite alternate; }
+.rope ol { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
+.rope li { position: relative; padding: 134px 10px 0; text-align: center; line-height: 1.35; }
+.rope li::before { content: ""; position: absolute; z-index: 2; left: 50%; top: calc(6px + var(--sag, 0px)); width: 11px; height: 36px; margin-left: -5.5px; border-radius: 4px; background: linear-gradient(transparent 12px, color-mix(in oklab, currentColor 22%, transparent) 0 17px, transparent 0), var(--peg, var(--fms-line)); transition: background .4s; }
+.rope li:nth-child(1), .rope li:nth-child(5) { --sag: 3px; }
+.rope li:nth-child(2), .rope li:nth-child(4) { --sag: 8px; }
+.rope li:nth-child(3) { --sag: 10px; }
+.rope li[data-done], .rope li[aria-current] { --peg: var(--fms-brand); }
+.rope b { display: block; font-size: 17px; }
+.rope span { display: block; font-size: 14px; color: var(--fms-muted); }
+.rope li[aria-current] span { margin-top: 7px; }
+.rope li[aria-current] b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+@keyframes rope-breeze { from { rotate: -2.2deg; } to { rotate: 2.6deg; } }
+@keyframes rope-swing { 0% { rotate: 0deg; } 18% { rotate: 19deg; } 42% { rotate: -13deg; } 64% { rotate: 7deg; } 84% { rotate: -3deg; } 100% { rotate: -2.2deg; } }
+@media (max-width: 640px) {
+  .rope { height: 208px; }
+  .rope li { padding-inline: 2px; }
+  .rope b { font-size: 13px; letter-spacing: -.01em; }
+  .rope li:not([aria-current]) span { display: none; }
+  .rope li[aria-current] span { position: absolute; left: 50%; width: 120px; margin-left: -60px; font-size: 13px; }
+  .rope li:first-child span { left: 0; margin-left: 0; text-align: left; }
+  .rope li:last-child span { left: auto; right: 0; margin-left: 0; text-align: right; }
+}
+
+/* ---------- toasts, transitions, calm mode ---------- */
+.fms-toasts { z-index: 60; }
+::view-transition-group(root) { animation-duration: .36s; }
+.is-switching::view-transition-old(root), .is-switching::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.is-switching::view-transition-group(*) { animation-duration: 0s; }
+
+@media (max-width: 900px) {
+  .top { height: 66px; gap: 10px; }
+  .top-links, .top-side .top-account { display: none; }
+  .top-side { margin-left: auto; margin-right: -10px; }
+}
+@media (min-width: 901px) {
+  .top-side .top-menu { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

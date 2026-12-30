@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Blau, laundry antar jemput</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Laundry kiloan dan satuan dengan antar jemput gratis. Lihat perkiraan harga, pesan kurir, dan lacak cucianmu dari satu halaman.">
+<meta name="theme-color" content="#2340e0">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fms/font.css">
+<link rel="stylesheet" href="assets/fms/fms.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/landing.css">
+<script src="assets/js/boot.js"></script>
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+
+<header class="top on-sky">
+  <a class="logo" href="index.html" aria-label="Blau, beranda">
+    <svg viewBox="0 0 88 34" aria-hidden="true"><path d="M5 3.5v24.8M5 20.5a7.8 7.8 0 1 0 15.6 0 7.8 7.8 0 1 0-15.6 0M57.4 20.5a7.8 7.8 0 1 0-15.6 0 7.8 7.8 0 1 0 15.6 0M57.4 12.7v15.6M66.9 12.7v8a7.3 7.3 0 0 0 14.6 0v-8M81.5 12.7v15.6" /><path class="logo-peg" d="M27 2.7A2.2 2.2 0 0 1 29.2.5h3.6A2.2 2.2 0 0 1 35 2.7v26.6a2.2 2.2 0 0 1-2.2 2.2h-.5V17h-2.6v14.5h-.5a2.2 2.2 0 0 1-2.2-2.2z" /><rect class="logo-spring" x="25.2" y="9.5" width="11.6" height="4.6" rx="1.8" /></svg>
+  </a>
+  <nav class="top-links" aria-label="Utama">
+    <a href="#harga">Harga</a>
+    <a href="#lacak">Lacak</a>
+    <a href="#pesan">Pesan jemput</a>
+    <a href="#tanya">Tanya jawab</a>
+  </nav>
+  <div class="top-side">
+    <button class="icon-button" type="button" data-mode></button>
+    <a class="fms-button top-account" data-account href="masuk.html">Masuk</a>
+    <button class="fms-sheet-open icon-button top-menu" type="button" aria-label="Buka menu"><i data-icon="menu"></i></button>
+    <dialog class="fms-sheet" aria-labelledby="menu-title">
+      <div class="fms-sheet-grip"><h2 id="menu-title">Menu</h2></div>
+      <ul class="menu">
+        <li><a href="#harga"><i data-icon="tag"></i>Harga</a></li>
+        <li><a href="#lacak"><i data-icon="pin"></i>Lacak cucian</a></li>
+        <li><a href="#pesan"><i data-icon="basket"></i>Pesan jemput</a></li>
+        <li><a href="#tanya"><i data-icon="chat"></i>Tanya jawab</a></li>
+        <li><a href="masuk.html" data-account><i data-icon="user"></i><span>Masuk</span></a></li>
+      </ul>
+    </dialog>
+  </div>
+</header>
+
+<main id="isi">
+<section class="hero on-sky" aria-labelledby="judul">
+  <div class="hero-text">
+    <h1 id="judul">Cucianmu pulang terlipat.</h1>
+    <div class="hero-side">
+      <p>Kami jemput, cuci, setrika, lalu antar. Ketuk pakaian di jemuran untuk melihat perkiraan harganya.</p>
+      <div class="actions">
+        <a class="fms-button" href="#pesan">Pesan jemput</a>
+        <a class="fms-button" data-variant="outline" href="#lacak">Lacak cucian</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="line" id="jemuran">
+    <canvas aria-hidden="true"></canvas>
+    <div class="line-scroll" tabindex="-1"><ul aria-label="Jemuran, ketuk untuk memasukkan ke keranjang"></ul></div>
+    <div class="line-arrows" aria-hidden="true">
+      <button type="button" tabindex="-1" data-slide="-1"><i data-icon="back"></i></button>
+      <button type="button" tabindex="-1" data-slide="1"><i data-icon="next"></i></button>
+    </div>
+  </div>
+
+  <div class="basket on-deep">
+    <div class="basket-in">
+      <div class="basket-items">
+        <h2>Keranjangmu</h2>
+        <p id="keranjang-kosong">Masih kosong. Ketuk pakaian di jemuran.</p>
+        <ul id="keranjang"></ul>
+      </div>
+      <dl>
+        <div><dt>Berat</dt><dd id="berat">0 kg</dd></div>
+        <div><dt>Perkiraan harga</dt><dd id="taksiran">Rp 0</dd></div>
+      </dl>
+      <a class="fms-button" href="#pesan" id="jemput-ini">Jemput cucian ini</a>
+      <p class="sr-only" role="status" id="keranjang-kabar"></p>
+    </div>
+  </div>
+</section>
+
+<section class="prices" id="harga" aria-labelledby="judul-harga">
+  <div class="section-head">
+    <h2 id="judul-harga">Bayar sesuai timbangan</h2>
+    <div class="fms-segment" id="jenis-harga" role="radiogroup" aria-label="Jenis layanan">
+      <button type="button" role="radio" aria-checked="true">Kiloan</button>
+      <button type="button" role="radio" aria-checked="false">Satuan</button>
+    </div>
+  </div>
+  <ul id="daftar-harga" class="price-list" aria-live="polite"></ul>
+  <p class="section-foot">Antar jemput gratis sampai <span data-shop="radius">3</span> km dari <span data-shop="address">Jalan Kenanga 12</span>. Harga di sini diatur dari halaman admin.</p>
+</section>
+
+<section class="trace on-deep" id="lacak" aria-labelledby="judul-lacak">
+  <div class="section-head">
+    <h2 id="judul-lacak">Cucianku sampai mana?</h2>
+    <form id="form-lacak">
+      <div data-field="code">
+        <label for="kode">Kode pesanan</label>
+        <div class="trace-box">
+          <input id="kode" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BL-XXXXXX" required maxlength="12">
+          <button type="submit" class="fms-button">Lacak</button>
+        </div>
+        <p data-error="Tulis kode di notamu, misalnya BL-7K3Q9M.">Ada di nota. Belum punya? <button type="button" class="link" id="kode-contoh">Coba kode contoh</button></p>
+      </div>
+    </form>
+  </div>
+  <div class="rope" id="tali"></div>
+  <p class="trace-result" id="hasil-lacak" role="status"></p>
+</section>
+
+<section class="order" id="pesan" aria-labelledby="judul-pesan">
+  <div class="section-head">
+    <h2 id="judul-pesan">Pesan jemput</h2>
+    <p>Belum perlu bayar. Harga pasti muncul setelah cucianmu ditimbang.</p>
+  </div>
+  <div class="order-grid">
+    <form id="form-pesan">
+      <fieldset data-field="serviceId">
+        <legend>Layanan</legend>
+        <div id="pilih-layanan"></div>
+        <p></p>
+      </fieldset>
+      <div data-field="grams" class="order-weight">
+        <div class="fms-slider" data-unit="kg">
+          <label for="kilo">Perkiraan berat</label>
+          <div class="fms-slider-rail"><output aria-hidden="true"></output><input id="kilo" name="kilo" type="range" min="1" max="20" step="0.5" value="4"></div>
+          <div class="fms-slider-ends" aria-hidden="true"><span>1 kg</span><span>20 kg</span></div>
+        </div>
+        <p>Satu ember penuh kira-kira 4 kg.</p>
+      </div>
+      <fieldset data-field="date">
+        <legend>Tanggal jemput</legend>
+        <div class="pills" id="pilih-tanggal"></div>
+        <p></p>
+      </fieldset>
+      <fieldset data-field="slot">
+        <legend>Jam jemput</legend>
+        <div class="pills" id="pilih-jam"></div>
+        <p></p>
+      </fieldset>
+      <div class="fms-fields order-person">
+        <div class="fms-field" data-field="name">
+          <input id="nama" name="name" type="text" placeholder=" " autocomplete="name" required minlength="3" maxlength="60" aria-describedby="nama-info">
+          <label for="nama">Nama</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <p id="nama-info" data-error="Tulis nama, minimal 3 huruf.">Untuk ditulis di nota.</p>
+        </div>
+        <div class="fms-field" data-field="phone">
+          <input id="wa" name="phone" type="tel" inputmode="tel" placeholder=" " autocomplete="tel" required pattern="(\+?62|0)[\s\-]?8[0-9\s\-]{8,14}" aria-describedby="wa-info">
+          <label for="wa">Nomor WhatsApp</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <p id="wa-info" data-error="Tulis nomor yang diawali 08.">Kurir mengabari lewat nomor ini.</p>
+        </div>
+        <div class="fms-field order-wide" data-field="address">
+          <input id="alamat" name="address" type="text" placeholder=" " autocomplete="street-address" required minlength="8" maxlength="160" aria-describedby="alamat-info">
+          <label for="alamat">Alamat jemput</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <p id="alamat-info" data-error="Tulis alamat yang bisa dicari kurir, minimal 8 huruf.">Tambahkan patokan kalau ada.</p>
+        </div>
+      </div>
+      <div class="fms-area" data-field="note">
+        <label for="catatan">Catatan untuk kurir</label>
+        <textarea id="catatan" name="note" rows="2" maxlength="160" placeholder="Contoh: titip di pos satpam"></textarea>
+        <div class="fms-area-count" role="status"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" /><circle cx="18" cy="18" r="14" pathLength="1" /></svg><span>160</span></div>
+        <p></p>
+      </div>
+      <p class="form-error" role="alert" hidden></p>
+    </form>
+
+    <aside class="order-note" aria-label="Nota">
+      <div class="fms-receipt" id="nota">
+        <div class="fms-printer"><button type="submit" form="form-pesan">Pesan jemput</button><i aria-hidden="true"></i></div>
+        <div class="fms-paper-slot"><div class="fms-paper" id="kertas"></div></div>
+      </div>
+      <div class="order-done" id="selesai-pesan" hidden>
+        <div class="fms-copy">
+          <code id="kode-baru"></code>
+          <button type="button" aria-label="Salin kode">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g class="fms-copy-sheet"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5" /><path d="M15.5 8.5v-2A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 2.5 2.5h2" /></g><path class="fms-copy-check" d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+            <span data-idle="Salin" data-done="Tersalin">Salin</span>
+          </button>
+        </div>
+        <button type="button" class="fms-button" data-variant="soft" id="lacak-baru">Lacak cucian ini</button>
+        <button type="button" class="fms-button" data-variant="outline" id="pesan-lagi">Pesan lagi</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="faq" id="tanya" aria-labelledby="judul-tanya">
+  <div class="faq-head">
+    <h2 id="judul-tanya">Yang sering ditanyakan</h2>
+    <p>Pertanyaanmu tidak ada di sini? Kirim lewat WhatsApp, dibalas selama jam buka.</p>
+    <a class="fms-button" data-variant="soft" id="tanya-wa" href="https://wa.me/" target="_blank" rel="noopener"><i data-icon="chat"></i>Tanya lewat WhatsApp</a>
+  </div>
+  <div class="fms-fold">
+    <details name="tanya" open>
+      <summary>Cucianku dicampur dengan punya orang lain?</summary>
+      <p>Tidak. Satu pesanan masuk satu mesin, lalu dibungkus dengan kode yang sama dari awal sampai diantar.</p>
+    </details>
+    <details name="tanya">
+      <summary>Bagaimana kalau beratnya beda dari perkiraan?</summary>
+      <p>Yang dipakai hasil timbangan. Berat dan harga pastinya muncul di halaman lacak sebelum cucian masuk mesin.</p>
+    </details>
+    <details name="tanya">
+      <summary>Bayarnya kapan?</summary>
+      <p>Saat cucian diantar. Bisa tunai, QRIS, atau transfer.</p>
+    </details>
+    <details name="tanya">
+      <summary>Boleh antar sendiri ke toko?</summary>
+      <p>Boleh. Kami buka setiap hari pukul <span data-shop="open">07.00</span> sampai <span data-shop="close">20.00</span> di <span data-shop="address">Jalan Kenanga 12</span>.</p>
+    </details>
+    <details name="tanya">
+      <summary>Pesanan yang sudah dibuat bisa dibatalkan?</summary>
+      <p>Bisa selama kurir belum menjemput. Masuk ke akunmu, buka pesanannya, lalu pilih Batalkan.</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer class="foot on-sky">
+  <div class="foot-in">
+    <p class="foot-line">Dulu, blau dilarutkan di bilasan terakhir supaya baju putih kembali cerah. Namanya kami pinjam.</p>
+    <dl>
+      <div><dt>Alamat</dt><dd data-shop="address">Jalan Kenanga 12</dd></div>
+      <div><dt>Buka setiap hari</dt><dd><span data-shop="open">07.00</span> sampai <span data-shop="close">20.00</span></dd></div>
+      <div><dt>WhatsApp</dt><dd data-shop="phone">0840-5551-2340</dd></div>
+    </dl>
+  </div>
+  <svg class="foot-stack" viewBox="0 0 420 250" aria-hidden="true"></svg>
+  <p class="foot-legal">Usaha fiktif untuk contoh project <b>FMS Design System</b>. Lisensi MIT, hak cipta 2026 FMS Projects.</p>
+</footer>
+
+<div class="fms-toasts" role="status" aria-live="polite"></div>
+<noscript><p class="notice">Halaman ini butuh JavaScript untuk menampilkan harga dan menerima pesanan.</p></noscript>
+
+<script src="assets/fms/fms.js"></script>
+<script src="assets/js/hash.js"></script>
+<script src="assets/js/seed.js"></script>
+<script src="assets/js/garments.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/clothesline.js"></script>
+<script src="assets/js/landing.js"></script>
+</body>
+</html>

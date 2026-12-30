@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Blau, akun saya</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2340e0">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fms/font.css">
+<link rel="stylesheet" href="assets/fms/fms.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/account.css">
+<script src="assets/js/boot.js"></script>
+</head>
+<body class="guarded">
+<a class="skip" href="#isi">Langsung ke isi</a>
+
+<header class="top on-sky">
+  <a class="logo" href="index.html" aria-label="Blau, beranda">
+    <svg viewBox="0 0 88 34" aria-hidden="true"><path d="M5 3.5v24.8M5 20.5a7.8 7.8 0 1 0 15.6 0 7.8 7.8 0 1 0-15.6 0M57.4 20.5a7.8 7.8 0 1 0-15.6 0 7.8 7.8 0 1 0 15.6 0M57.4 12.7v15.6M66.9 12.7v8a7.3 7.3 0 0 0 14.6 0v-8M81.5 12.7v15.6" /><path class="logo-peg" d="M27 2.7A2.2 2.2 0 0 1 29.2.5h3.6A2.2 2.2 0 0 1 35 2.7v26.6a2.2 2.2 0 0 1-2.2 2.2h-.5V17h-2.6v14.5h-.5a2.2 2.2 0 0 1-2.2-2.2z" /><rect class="logo-spring" x="25.2" y="9.5" width="11.6" height="4.6" rx="1.8" /></svg>
+  </a>
+  <nav class="top-side top-account-page" aria-label="Akun">
+    <button class="icon-button" type="button" data-mode></button>
+    <a class="fms-button" data-variant="outline" href="index.html#pesan">Pesan jemput</a>
+    <button class="icon-button" type="button" data-sign-out aria-label="Keluar"><i data-icon="logout"></i></button>
+  </nav>
+</header>
+
+<main id="isi">
+<section class="now on-sky" aria-labelledby="judul">
+  <h1 id="judul">Halo.</h1>
+  <div id="berjalan" class="running"></div>
+</section>
+
+<section class="mine">
+  <div class="fms-tabs" id="menu-akun">
+    <div role="tablist" aria-label="Isi akun">
+      <button type="button" role="tab" id="tab-pesanan" aria-controls="isi-akun" aria-selected="true">Riwayat<small id="jumlah-riwayat">0</small></button>
+      <button type="button" role="tab" id="tab-profil" aria-controls="isi-akun" aria-selected="false">Profil</button>
+      <button type="button" role="tab" id="tab-keamanan" aria-controls="isi-akun" aria-selected="false">Keamanan</button>
+    </div>
+    <div id="isi-akun" role="tabpanel" aria-labelledby="tab-pesanan">
+      <section><ul id="riwayat" class="history"></ul></section>
+      <section hidden>
+          <form id="form-profil" class="stack">
+            <p class="form-error" role="alert" hidden></p>
+            <div class="fms-field" data-field="name">
+              <input id="profil-nama" name="name" placeholder=" " type="text" autocomplete="name" required minlength="3" maxlength="60" aria-describedby="profil-nama-info">
+              <label for="profil-nama">Nama lengkap</label>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+              <p id="profil-nama-info" data-error="Tulis nama, minimal 3 huruf."></p>
+            </div>
+            <div class="fms-field" data-field="phone">
+              <input id="profil-wa" name="phone" placeholder=" " type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="profil-wa-info">
+              <label for="profil-wa">Nomor WhatsApp</label>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+              <p id="profil-wa-info" data-error="Tulis nomor yang diawali 08."></p>
+            </div>
+            <div class="fms-field" data-field="address">
+              <input id="profil-alamat" name="address" placeholder=" " type="text" autocomplete="street-address" maxlength="160" aria-describedby="profil-alamat-info">
+              <label for="profil-alamat">Alamat</label>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+              <p id="profil-alamat-info" data-error="Tulis alamat yang bisa dicari kurir, minimal 8 huruf.">Terisi otomatis saat pesan jemput.</p>
+            </div>
+            <button type="submit" class="fms-button">Simpan profil</button>
+          </form>
+      </section>
+      <section hidden>
+          <div class="fms-switches">
+            <label class="fms-switch"><span>Minta kode saat masuk<small>Selain sandi, kami kirim kode 6 angka ke <b data-me="email"></b>.</small></span><input type="checkbox" role="switch" id="dua-langkah"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4L18 8" pathLength="1" /></svg></i></label>
+          </div>
+          <form id="form-ganti-sandi" class="stack">
+            <h3>Ganti kata sandi</h3>
+            <p class="form-error" role="alert" hidden></p>
+            <input type="text" name="username" autocomplete="username" data-me="email" hidden>
+            <div data-field="current">
+              <div class="fms-pass is-plain">
+                <label for="sandi-lama">Kata sandi sekarang</label>
+                <div class="fms-pass-box"><input id="sandi-lama" name="current" type="password" autocomplete="current-password" required aria-describedby="sandi-lama-info"><button type="button" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="3" /><path class="fms-pass-slash" d="M4 4l16 16" pathLength="1" /></svg></button></div>
+                <p hidden></p>
+              </div>
+              <p id="sandi-lama-info" data-error="Tulis kata sandimu yang sekarang."></p>
+            </div>
+            <div class="fms-pass" data-level="0" data-field="password">
+              <label for="sandi-ganti">Kata sandi baru</label>
+              <div class="fms-pass-box"><input id="sandi-ganti" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" aria-describedby="sandi-ganti-info"><button type="button" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="3" /><path class="fms-pass-slash" d="M4 4l16 16" pathLength="1" /></svg></button></div>
+              <div class="fms-pass-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <p id="sandi-ganti-info" role="status" data-error="Minimal 8 karakter, ada huruf dan angka.">Minimal 8 karakter, ada huruf dan angka.</p>
+            </div>
+            <button type="submit" class="fms-button">Ganti sandi</button>
+          </form>
+      </section>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="fms-toasts" role="status" aria-live="polite"></div>
+
+<script src="assets/fms/fms.js"></script>
+<script src="assets/js/hash.js"></script>
+<script src="assets/js/seed.js"></script>
+<script src="assets/js/garments.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/profile.js"></script>
+<script src="assets/js/account.js"></script>
+</body>
+</html>

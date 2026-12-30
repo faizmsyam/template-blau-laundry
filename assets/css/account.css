@@ -1,0 +1,37 @@
+/* Customer account: what is being washed right now, then history, profile and security. */
+:root { --edge: max(var(--gutter), (100% - var(--wide)) / 2); }
+.top .top-account-page { margin-left: auto; margin-right: -10px; }
+.now { padding: clamp(16px, 3vw, 40px) var(--edge) clamp(30px, 4vw, 56px); view-transition-name: sky; }
+.now h1 { font-size: clamp(40px, 5.4vw, 76px); }
+.running { margin-top: 26px; }
+.running article { padding-top: 26px; }
+.running article + article { margin-top: 26px; border-top: 2px solid var(--fms-line); }
+.running header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; }
+.running h2 { font-size: 26px; letter-spacing: -.03em; line-height: 1.2; }
+.running header p { color: var(--fms-muted); }
+.idle { max-width: 34em; font-size: 19px; }
+.idle .fms-button { margin-top: 18px; }
+
+.mine { padding: clamp(28px, 4vw, 56px) var(--edge) 90px; }
+.mine .fms-tabs [role="tabpanel"] { padding: 26px 0 0; }
+.mine .stack { max-width: 460px; }
+.mine .fms-switches { max-width: 560px; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 2px solid var(--fms-line); }
+.mine h3 { font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+.history li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto auto; gap: 4px 22px; align-items: center; padding: 14px 0; border-bottom: 2px solid var(--fms-line); }
+.history img { width: 100%; height: 62px; object-fit: contain; }
+.history b { display: block; }
+.history span { color: var(--fms-muted); font-size: 16px; }
+.history strong { font-weight: 800; letter-spacing: -.02em; white-space: nowrap; font-size: 19px; }
+@media (max-width: 640px) {
+  .history li { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 4px 14px; }
+  .history img { grid-row: span 2; align-self: start; }
+  .history li > div { grid-column: 2 / -1; }
+  .history .fms-button { padding: 0 16px; }
+}
+@media (max-width: 380px) {
+  .top { gap: 4px; }
+  .top-account-page { gap: 0; }
+  .top .fms-button { padding: 0 10px; font-size: 14px; }
+  .top .logo svg { width: 74px; }
+  .history strong { font-size: 17px; }
+}

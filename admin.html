@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Blau, admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2340e0">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fms/font.css">
+<link rel="stylesheet" href="assets/fms/fms.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<script src="assets/js/boot.js"></script>
+</head>
+<body class="guarded">
+<a class="skip" href="#isi">Langsung ke isi</a>
+
+<div class="shell">
+  <aside class="side on-sky" aria-label="Menu">
+    <a class="logo" href="index.html" aria-label="Blau, buka situs">
+      <svg viewBox="0 0 88 34" aria-hidden="true"><path d="M5 3.5v24.8M5 20.5a7.8 7.8 0 1 0 15.6 0 7.8 7.8 0 1 0-15.6 0M57.4 20.5a7.8 7.8 0 1 0-15.6 0 7.8 7.8 0 1 0 15.6 0M57.4 12.7v15.6M66.9 12.7v8a7.3 7.3 0 0 0 14.6 0v-8M81.5 12.7v15.6" /><path class="logo-peg" d="M27 2.7A2.2 2.2 0 0 1 29.2.5h3.6A2.2 2.2 0 0 1 35 2.7v26.6a2.2 2.2 0 0 1-2.2 2.2h-.5V17h-2.6v14.5h-.5a2.2 2.2 0 0 1-2.2-2.2z" /><rect class="logo-spring" x="25.2" y="9.5" width="11.6" height="4.6" rx="1.8" /></svg>
+    </a>
+    <div class="fms-side" id="menu">
+      <nav aria-label="Menu admin">
+        <a href="#ringkasan" aria-current="page"><i data-icon="home"></i><span>Ringkasan</span></a>
+        <a href="#pesanan"><i data-icon="basket"></i><span>Pesanan</span><em data-waiting hidden></em></a>
+        <a href="#pelanggan"><i data-icon="users"></i><span>Pelanggan</span></a>
+        <a href="#layanan"><i data-icon="tag"></i><span>Layanan</span></a>
+        <a href="#tim" data-only="owner"><i data-icon="key"></i><span>Tim</span></a>
+        <a href="#pengaturan" data-only="owner"><i data-icon="tune"></i><span>Pengaturan</span></a>
+        <a href="#profil"><i data-icon="user"></i><span>Profil</span></a>
+      </nav>
+      <button type="button" class="fms-side-toggle" aria-expanded="true" aria-label="Ciutkan menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fms-side-line-a" d="M4 7h16" /><path class="fms-side-line-b" d="M4 12h16" /><path class="fms-side-line-c" d="M4 17h16" /></svg></button>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <header class="bar">
+      <h1 id="judul" tabindex="-1">Ringkasan</h1>
+      <button type="button" class="fms-button bar-new" data-new-order><i data-icon="plus"></i><span>Pesanan baru</span></button>
+      <div class="fms-bell is-empty" id="lonceng">
+        <button type="button" class="fms-bell-main" aria-label="Notifikasi">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path class="fms-bell-clapper" d="M19 38a5 5 0 0 0 10 0" /><path class="fms-bell-body" d="M24 7a12 12 0 0 1 12 12v10l4 6H8l4-6V19A12 12 0 0 1 24 7z" /></svg>
+          <b>0</b>
+        </button>
+      </div>
+      <button class="icon-button" type="button" data-mode></button>
+      <a class="who" href="#profil"><b id="inisial" aria-hidden="true"></b><span><span id="nama-saya"></span><small id="peran-saya"></small></span></a>
+    </header>
+
+    <main id="isi">
+      <!-- ==================== Ringkasan ==================== -->
+      <section class="view tiles" data-view="ringkasan">
+        <div class="tile tile-line" aria-labelledby="t-jemuran" role="group">
+          <h2 id="t-jemuran">Di jemuran sekarang</h2>
+          <div class="pegs" id="jemuran-aktif"></div>
+        </div>
+        <div class="tile tile-chart" id="grafik"></div>
+        <div class="tile tile-pickups on-deep" role="group" aria-labelledby="t-jemput">
+          <h2 id="t-jemput">Jemputan berikutnya</h2>
+          <ul id="jemputan"></ul>
+        </div>
+        <div class="tile tile-unpaid" role="group" aria-labelledby="t-bayar">
+          <h2 id="t-bayar">Belum dibayar</h2>
+          <ul id="belum-bayar"></ul>
+        </div>
+        <div class="tile tile-month on-sky" role="group" aria-labelledby="t-bulan">
+          <h2 id="t-bulan">Pendapatan bulan ini</h2>
+          <p class="big" id="bulan-total">Rp 0</p>
+          <p id="bulan-banding"></p>
+          <dl>
+            <div><dt>Pesanan lunas</dt><dd id="bulan-pesanan">0</dd></div>
+            <div><dt>Dicuci</dt><dd id="bulan-kilo">0 kg</dd></div>
+          </dl>
+        </div>
+        <div class="tile tile-feed" role="group" aria-labelledby="t-kabar">
+          <h2 id="t-kabar">Baru saja</h2>
+          <ol id="kabar"></ol>
+        </div>
+      </section>
+
+      <!-- ==================== Pesanan ==================== -->
+      <section class="view" data-view="pesanan" hidden>
+        <div class="tools">
+          <div class="fms-segment" id="tampilan-pesanan" role="radiogroup" aria-label="Tampilan">
+            <button type="button" role="radio" aria-checked="true">Papan</button>
+            <button type="button" role="radio" aria-checked="false">Tabel</button>
+          </div>
+          <label class="find"><i data-icon="search"></i><span class="sr-only">Cari pesanan</span><input type="search" id="cari-pesanan" placeholder="Kode, nama, atau nomor" autocomplete="off"></label>
+          <button type="button" class="fms-button" data-variant="outline" id="ekspor" aria-label="Ekspor CSV"><i data-icon="download"></i>Ekspor CSV</button>
+        </div>
+        <div id="papan" class="board"></div>
+        <div id="tabel" hidden>
+          <div class="pills" id="saring" role="radiogroup" aria-label="Saring status"></div>
+          <div class="fms-table" tabindex="0" role="region" aria-label="Daftar pesanan">
+            <table>
+              <thead><tr>
+                <th aria-sort="none"><button type="button" data-sort="code">Kode</button></th>
+                <th aria-sort="none"><button type="button" data-sort="name">Pelanggan</button></th>
+                <th aria-sort="descending"><button type="button" data-sort="createdAt">Masuk</button></th>
+                <th aria-sort="none" class="fms-table-num"><button type="button" data-sort="total">Total</button></th>
+                <th aria-sort="none"><button type="button" data-sort="paid">Bayar</button></th>
+                <th aria-sort="none"><button type="button" data-sort="status">Tahap</button></th>
+              </tr></thead>
+              <tbody id="baris-pesanan"></tbody>
+            </table>
+          </div>
+          <div class="under"><p id="jumlah-pesanan" role="status"></p><div id="halaman-pesanan"></div></div>
+        </div>
+      </section>
+
+      <!-- ==================== Pelanggan ==================== -->
+      <section class="view" data-view="pelanggan" hidden>
+        <div class="tools">
+          <label class="find"><i data-icon="search"></i><span class="sr-only">Cari pelanggan</span><input type="search" id="cari-pelanggan" placeholder="Nama atau nomor" autocomplete="off"></label>
+        </div>
+        <div class="fms-table" tabindex="0" role="region" aria-label="Daftar pelanggan">
+          <table>
+            <thead><tr>
+              <th aria-sort="none"><button type="button" data-sort="name">Nama</button></th>
+              <th aria-sort="none"><button type="button" data-sort="phone">WhatsApp</button></th>
+              <th aria-sort="none" class="fms-table-num"><button type="button" data-sort="orders">Pesanan</button></th>
+              <th aria-sort="none" class="fms-table-num"><button type="button" data-sort="spent">Total belanja</button></th>
+              <th aria-sort="descending"><button type="button" data-sort="lastAt">Terakhir</button></th>
+            </tr></thead>
+            <tbody id="baris-pelanggan"></tbody>
+          </table>
+        </div>
+        <div class="under"><p id="jumlah-pelanggan" role="status"></p><div id="halaman-pelanggan"></div></div>
+      </section>
+
+      <!-- ==================== Layanan ==================== -->
+      <section class="view narrow" data-view="layanan" hidden>
+        <div class="tools">
+          <p>Yang aktif langsung tampil di situs. Pesanan lama tetap memakai harga saat ditimbang.</p>
+          <button type="button" class="fms-button" id="layanan-baru" data-only="owner"><i data-icon="plus"></i>Tambah layanan</button>
+        </div>
+        <h2>Per kilo</h2>
+        <ul class="services" id="layanan-kg"></ul>
+        <h2>Per potong</h2>
+        <ul class="services" id="layanan-pcs"></ul>
+      </section>
+
+      <!-- ==================== Tim ==================== -->
+      <section class="view narrow" data-view="tim" hidden>
+        <div class="tools">
+          <p>Kasir mengurus pesanan. Pemilik juga mengatur layanan, tim, dan tampilan.</p>
+          <button type="button" class="fms-button" id="undang"><i data-icon="plus"></i>Undang anggota</button>
+        </div>
+        <h2>Tim</h2>
+        <ul class="team" id="daftar-tim"></ul>
+        <h2>Akun pelanggan</h2>
+        <ul class="team" id="daftar-akun"></ul>
+      </section>
+
+      <!-- ==================== Pengaturan ==================== -->
+      <section class="view" data-view="pengaturan" hidden>
+        <div class="look on-sky">
+          <h2>Tampilan</h2>
+          <p>Geser titik di huruf F, M, dan S. Seluruh situs ikut berubah saat itu juga.</p>
+          <div class="letters" id="huruf"></div>
+        </div>
+        <form class="look-save" id="form-tema">
+          <div class="swatch" data-field="brand">
+            <label for="warna">Warna merek sendiri</label>
+            <div><input type="color" id="warna-pilih" aria-label="Pilih warna" value="#2340e0"><input id="warna" name="brand" autocomplete="off" spellcheck="false" maxlength="7" placeholder="#2340e0" pattern="#?[0-9a-fA-F]{6}"></div>
+            <p data-error="Tulis 6 angka hex, misalnya #2340e0.">Kosongkan untuk memakai palet di huruf S.</p>
+          </div>
+          <div class="actions">
+            <button type="submit" class="fms-button">Simpan tampilan</button>
+            <button type="button" class="fms-button" data-variant="outline" id="tema-asal">Kembalikan bawaan</button>
+          </div>
+        </form>
+        <div class="split">
+          <form id="form-usaha" class="stack">
+            <h2>Data usaha</h2>
+            <p class="form-error" role="alert" hidden></p>
+        <div class="fms-field" data-field="name">
+          <input id="usaha-nama" name="name" placeholder=" " type="text" required minlength="2" maxlength="24" aria-describedby="usaha-nama-info">
+          <label for="usaha-nama">Nama usaha</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <p id="usaha-nama-info" data-error="Tulis nama usaha, 2 sampai 24 huruf.">Tampil di logo dan nota.</p>
+        </div>
+        <div class="fms-field" data-field="phone">
+          <input id="usaha-wa" name="phone" placeholder=" " type="tel" inputmode="tel" required aria-describedby="usaha-wa-info">
+          <label for="usaha-wa">WhatsApp usaha</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <p id="usaha-wa-info" data-error="Tulis nomor yang diawali 08."></p>
+        </div>
+        <div class="fms-field" data-field="address">
+          <input id="usaha-alamat" name="address" placeholder=" " type="text" required minlength="8" maxlength="160" aria-describedby="usaha-alamat-info">
+          <label for="usaha-alamat">Alamat</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <p id="usaha-alamat-info" data-error="Tulis alamat, minimal 8 huruf."></p>
+        </div>
+            <div class="trio">
+        <div class="fms-field" data-field="open">
+          <input id="usaha-buka" name="open" placeholder=" " type="text" inputmode="decimal" required pattern="([01][0-9]|2[0-3])[.][0-5][0-9]" aria-describedby="usaha-buka-info">
+          <label for="usaha-buka">Buka</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <p id="usaha-buka-info" data-error="Seperti 07.00"></p>
+        </div>
+        <div class="fms-field" data-field="close">
+          <input id="usaha-tutup" name="close" placeholder=" " type="text" inputmode="decimal" required pattern="([01][0-9]|2[0-3])[.][0-5][0-9]" aria-describedby="usaha-tutup-info">
+          <label for="usaha-tutup">Tutup</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <p id="usaha-tutup-info" data-error="Seperti 20.00"></p>
+        </div>
+        <div class="fms-field" data-field="radius">
+          <input id="usaha-radius" name="radius" placeholder=" " type="number" inputmode="numeric" required min="1" max="50" aria-describedby="usaha-radius-info">
+          <label for="usaha-radius">Jarak (km)</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <p id="usaha-radius-info" data-error="1 sampai 50"></p>
+        </div>
+            </div>
+            <button type="submit" class="fms-button">Simpan data usaha</button>
+          </form>
+          <div class="reset">
+            <h2>Data contoh</h2>
+            <p>Mengembalikan pesanan, layanan, dan akun ke isi awal. Pesanan yang sudah kamu buat hilang.</p>
+            <button class="fms-hold" type="button" id="setel-ulang" data-done="Disetel ulang" data-reset="1800"><span>Tahan untuk setel ulang</span><span class="fms-hold-fill" aria-hidden="true">Tahan untuk setel ulang</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== Profil ==================== -->
+      <section class="view" data-view="profil" hidden>
+        <div class="split">
+          <div>
+            <h2>Data diri</h2>
+          <form id="form-profil" class="stack">
+            <p class="form-error" role="alert" hidden></p>
+            <div class="fms-field" data-field="name">
+              <input id="profil-nama" name="name" placeholder=" " type="text" autocomplete="name" required minlength="3" maxlength="60" aria-describedby="profil-nama-info">
+              <label for="profil-nama">Nama lengkap</label>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+              <p id="profil-nama-info" data-error="Tulis nama, minimal 3 huruf."></p>
+            </div>
+            <div class="fms-field" data-field="phone">
+              <input id="profil-wa" name="phone" placeholder=" " type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="profil-wa-info">
+              <label for="profil-wa">Nomor WhatsApp</label>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+              <p id="profil-wa-info" data-error="Tulis nomor yang diawali 08."></p>
+            </div>
+            <button type="submit" class="fms-button">Simpan profil</button>
+          </form>
+          </div>
+          <div>
+            <h2>Keamanan</h2>
+          <div class="fms-switches">
+            <label class="fms-switch"><span>Minta kode saat masuk<small>Selain sandi, kami kirim kode 6 angka ke <b data-me="email"></b>.</small></span><input type="checkbox" role="switch" id="dua-langkah"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4L18 8" pathLength="1" /></svg></i></label>
+          </div>
+          <form id="form-ganti-sandi" class="stack">
+            <h3>Ganti kata sandi</h3>
+            <p class="form-error" role="alert" hidden></p>
+            <input type="text" name="username" autocomplete="username" data-me="email" hidden>
+            <div data-field="current">
+              <div class="fms-pass is-plain">
+                <label for="sandi-lama">Kata sandi sekarang</label>
+                <div class="fms-pass-box"><input id="sandi-lama" name="current" type="password" autocomplete="current-password" required aria-describedby="sandi-lama-info"><button type="button" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="3" /><path class="fms-pass-slash" d="M4 4l16 16" pathLength="1" /></svg></button></div>
+                <p hidden></p>
+              </div>
+              <p id="sandi-lama-info" data-error="Tulis kata sandimu yang sekarang."></p>
+            </div>
+            <div class="fms-pass" data-level="0" data-field="password">
+              <label for="sandi-ganti">Kata sandi baru</label>
+              <div class="fms-pass-box"><input id="sandi-ganti" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" aria-describedby="sandi-ganti-info"><button type="button" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="3" /><path class="fms-pass-slash" d="M4 4l16 16" pathLength="1" /></svg></button></div>
+              <div class="fms-pass-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <p id="sandi-ganti-info" role="status" data-error="Minimal 8 karakter, ada huruf dan angka.">Minimal 8 karakter, ada huruf dan angka.</p>
+            </div>
+            <button type="submit" class="fms-button">Ganti sandi</button>
+          </form>
+          </div>
+        </div>
+        <button type="button" class="fms-button sign-out" data-variant="outline" data-sign-out><i data-icon="logout"></i>Keluar</button>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Bottom menu on phones -->
+<nav class="fms-nav" id="menu-bawah" aria-label="Menu admin">
+  <a href="#ringkasan" aria-current="page"><i data-icon="home"></i><span>Ringkasan</span></a>
+  <a href="#pesanan"><i data-icon="basket"></i><span>Pesanan</span></a>
+  <a href="#pelanggan"><i data-icon="users"></i><span>Pelanggan</span></a>
+  <a href="#lainnya" id="buka-lainnya" role="button" aria-haspopup="dialog"><i data-icon="menu"></i><span>Lainnya</span></a>
+</nav>
+<button type="button" class="fms-sheet-open" id="lainnya-asli" tabindex="-1" hidden>Lainnya</button>
+<dialog class="fms-sheet" id="lainnya" aria-labelledby="lainnya-judul">
+  <div class="fms-sheet-grip"><h2 id="lainnya-judul">Menu lain</h2></div>
+  <ul class="menu">
+      <li><a href="#layanan"><i data-icon="tag"></i>Layanan</a></li>
+      <li data-only="owner"><a href="#tim"><i data-icon="key"></i>Tim</a></li>
+      <li data-only="owner"><a href="#pengaturan"><i data-icon="tune"></i>Pengaturan</a></li>
+      <li><a href="#profil"><i data-icon="user"></i>Profil</a></li>
+  </ul>
+</dialog>
+
+<!-- One order -->
+<dialog class="drawer" id="detail" aria-labelledby="detail-judul"><div class="drawer-in" id="isi-detail"></div></dialog>
+
+<!-- Scale: used for a pickup that just arrived and for customers at the counter -->
+<dialog class="drawer" id="timbang" aria-labelledby="timbang-judul">
+  <form id="form-timbang" class="drawer-in">
+    <header class="scale on-deep">
+      <div><h2 id="timbang-judul">Timbang</h2><button type="button" class="icon-button" data-close aria-label="Tutup"><i data-icon="close"></i></button></div>
+      <dl><div><dt>Berat</dt><dd id="timbang-berat">0 kg</dd></div><div><dt>Total</dt><dd id="timbang-total">Rp 0</dd></div></dl>
+    </header>
+    <div class="drawer-body">
+      <p class="form-error" role="alert" hidden></p>
+      <div id="timbang-orang" class="stack">
+        <div class="fms-field" data-field="name">
+          <input id="baru-nama" name="name" placeholder=" " type="text" autocomplete="off" required minlength="3" maxlength="60" aria-describedby="baru-nama-info">
+          <label for="baru-nama">Nama pelanggan</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <p id="baru-nama-info" data-error="Tulis nama, minimal 3 huruf."></p>
+        </div>
+        <div class="fms-field" data-field="phone">
+          <input id="baru-wa" name="phone" placeholder=" " type="tel" inputmode="tel" autocomplete="off" required aria-describedby="baru-wa-info">
+          <label for="baru-wa">Nomor WhatsApp</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <p id="baru-wa-info" data-error="Tulis nomor yang diawali 08."></p>
+        </div>
+      </div>
+      <p id="timbang-info"></p>
+      <ul id="timbang-layanan" class="weigh"></ul>
+    </div>
+    <footer class="drawer-foot"><button type="submit" class="fms-button">Simpan timbangan</button></footer>
+  </form>
+</dialog>
+
+<!-- Add or edit a service -->
+<dialog class="drawer" id="layanan" aria-labelledby="layanan-judul">
+  <form id="form-layanan" class="drawer-in">
+    <header class="drawer-head"><h2 id="layanan-judul">Layanan baru</h2><button type="button" class="icon-button" data-close aria-label="Tutup"><i data-icon="close"></i></button></header>
+    <div class="drawer-body stack">
+      <p class="form-error" role="alert" hidden></p>
+        <div class="fms-field" data-field="name">
+          <input id="layanan-nama" name="name" placeholder=" " type="text" autocomplete="off" required minlength="3" maxlength="40" aria-describedby="layanan-nama-info">
+          <label for="layanan-nama">Nama layanan</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <p id="layanan-nama-info" data-error="Tulis nama, 3 sampai 40 huruf."></p>
+        </div>
+        <div class="fms-field" data-field="note">
+          <input id="layanan-catatan" name="note" placeholder=" " type="text" autocomplete="off" maxlength="80" aria-describedby="layanan-catatan-info">
+          <label for="layanan-catatan">Penjelasan singkat</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <p id="layanan-catatan-info" data-error="">Satu kalimat, tampil di daftar harga.</p>
+        </div>
+      <fieldset data-field="unit"><legend>Dihitung per</legend><div class="pills">
+        <label><input type="radio" name="unit" value="kg" checked><span>Kilo</span></label>
+        <label><input type="radio" name="unit" value="pcs"><span>Potong</span></label>
+      </div><p></p></fieldset>
+      <div data-field="price">
+        <div class="fms-rupiah"><label for="layanan-harga">Harga</label><div class="fms-rupiah-box"><span aria-hidden="true">Rp</span><input id="layanan-harga" name="price" inputmode="numeric" autocomplete="off" placeholder="0" required></div>
+        <div class="fms-rupiah-chips"><button type="button" data-add="500">+500</button><button type="button" data-add="1000">+1.000</button><button type="button" data-add="5000">+5.000</button></div></div>
+        <p data-error="Isi harganya."></p>
+      </div>
+      <fieldset data-field="hours"><legend>Lama pengerjaan</legend><div class="pills" id="layanan-lama"></div><p></p></fieldset>
+    </div>
+    <footer class="drawer-foot"><button type="submit" class="fms-button">Simpan layanan</button></footer>
+  </form>
+</dialog>
+
+<!-- Invite a colleague -->
+<dialog class="drawer" id="ajak" aria-labelledby="ajak-judul">
+  <form id="form-ajak" class="drawer-in">
+    <header class="drawer-head"><h2 id="ajak-judul">Undang anggota</h2><button type="button" class="icon-button" data-close aria-label="Tutup"><i data-icon="close"></i></button></header>
+    <div class="drawer-body stack">
+      <p class="form-error" role="alert" hidden></p>
+        <div class="fms-field" data-field="name">
+          <input id="ajak-nama" name="name" placeholder=" " type="text" autocomplete="off" required minlength="3" maxlength="60" aria-describedby="ajak-nama-info">
+          <label for="ajak-nama">Nama</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <p id="ajak-nama-info" data-error="Tulis nama, minimal 3 huruf."></p>
+        </div>
+        <div class="fms-field" data-field="email">
+          <input id="ajak-email" name="email" placeholder=" " type="email" autocomplete="off" required aria-describedby="ajak-email-info">
+          <label for="ajak-email">Email</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <p id="ajak-email-info" data-error="Alamatnya belum lengkap. Contoh: rani@toko.id">Dipakai untuk membuat sandi dan masuk.</p>
+        </div>
+        <div class="fms-field" data-field="phone">
+          <input id="ajak-wa" name="phone" placeholder=" " type="tel" inputmode="tel" autocomplete="off" required aria-describedby="ajak-wa-info">
+          <label for="ajak-wa">Nomor WhatsApp</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <p id="ajak-wa-info" data-error="Tulis nomor yang diawali 08."></p>
+        </div>
+      <fieldset data-field="role"><legend>Peran</legend><div class="pills">
+        <label><input type="radio" name="role" value="staff" checked><span>Kasir</span></label>
+        <label><input type="radio" name="role" value="owner"><span>Pemilik</span></label>
+      </div><p></p></fieldset>
+    </div>
+    <footer class="drawer-foot"><button type="submit" class="fms-button">Undang</button></footer>
+  </form>
+</dialog>
+
+<!-- Printed receipt -->
+<dialog class="drawer drawer-note" id="nota" aria-labelledby="nota-judul">
+  <div class="drawer-in">
+    <header class="drawer-head"><h2 id="nota-judul">Nota</h2><button type="button" class="icon-button" data-close aria-label="Tutup"><i data-icon="close"></i></button></header>
+    <div class="drawer-body">
+      <div class="fms-receipt"><div class="fms-printer"><button type="button">Cetak nota</button><i aria-hidden="true"></i></div><div class="fms-paper-slot"><div class="fms-paper" id="nota-kertas"></div></div></div>
+    </div>
+  </div>
+</dialog>
+
+<div class="fms-toasts" role="status" aria-live="polite"></div>
+
+<script src="assets/fms/fms.js"></script>
+<script src="assets/fms/theme.js"></script>
+<script src="assets/js/hash.js"></script>
+<script src="assets/js/seed.js"></script>
+<script src="assets/js/garments.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/profile.js"></script>
+<script src="assets/js/letters.js"></script>
+<script src="assets/js/admin.js"></script>
+<script src="assets/js/admin-orders.js"></script>
+<script src="assets/js/admin-shop.js"></script>
+</body>
+</html>

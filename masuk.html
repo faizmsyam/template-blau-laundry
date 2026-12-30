@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Blau, masuk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2340e0">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fms/font.css">
+<link rel="stylesheet" href="assets/fms/fms.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/auth.css">
+<script src="assets/js/boot.js"></script>
+</head>
+<body>
+<div class="auth">
+  <header class="wash on-sky">
+    <a class="logo" href="index.html" aria-label="Blau, beranda">
+      <svg viewBox="0 0 88 34" aria-hidden="true"><path d="M5 3.5v24.8M5 20.5a7.8 7.8 0 1 0 15.6 0 7.8 7.8 0 1 0-15.6 0M57.4 20.5a7.8 7.8 0 1 0-15.6 0 7.8 7.8 0 1 0 15.6 0M57.4 12.7v15.6M66.9 12.7v8a7.3 7.3 0 0 0 14.6 0v-8M81.5 12.7v15.6" /><path class="logo-peg" d="M27 2.7A2.2 2.2 0 0 1 29.2.5h3.6A2.2 2.2 0 0 1 35 2.7v26.6a2.2 2.2 0 0 1-2.2 2.2h-.5V17h-2.6v14.5h-.5a2.2 2.2 0 0 1-2.2-2.2z" /><rect class="logo-spring" x="25.2" y="9.5" width="11.6" height="4.6" rx="1.8" /></svg>
+    </a>
+    <button class="icon-button" type="button" data-mode></button>
+    <!-- The machine answers to the form: it turns while you type, spins while you wait, wobbles when something is wrong. -->
+    <div class="machine" id="mesin" aria-hidden="true">
+      <div class="machine-top">
+        <span class="machine-drawer"></span>
+        <span class="machine-screen" id="layar">HALO</span>
+        <span class="machine-dial" id="kenop"></span>
+      </div>
+      <div class="machine-hole"><canvas id="drum"></canvas></div>
+      <div class="machine-door"></div>
+    </div>
+  </header>
+
+  <main class="steps">
+    <section data-step="masuk" aria-labelledby="judul-masuk">
+      <h1 id="judul-masuk" tabindex="-1">Masuk</h1>
+      <p>Untuk pelanggan dan tim laundry.</p>
+      <form id="form-masuk">
+        <p class="form-error" role="alert" hidden></p>
+        <div class="fms-field" data-field="email">
+          <input id="masuk-email" name="email" placeholder=" " type="email" autocomplete="username" required aria-describedby="masuk-email-info">
+          <label for="masuk-email">Email</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <p id="masuk-email-info" data-error="Tulis alamat emailmu. Contoh: rani@toko.id"></p>
+        </div>
+        <div data-field="password">
+          <div class="fms-pass" data-level="0">
+          <label for="masuk-sandi">Kata sandi</label>
+          <div class="fms-pass-box">
+            <input id="masuk-sandi" name="password" type="password" autocomplete="current-password" required minlength="1" maxlength="128" aria-describedby="masuk-sandi-info">
+            <button type="button" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="3" /><path class="fms-pass-slash" d="M4 4l16 16" pathLength="1" /></svg></button>
+          </div>
+          <p hidden></p>
+        </div>
+          <p id="masuk-sandi-info" data-error="Tulis kata sandimu."></p>
+        </div>
+        <div class="auth-row">
+          <label class="fms-switch"><span>Ingat saya 30 hari</span><input type="checkbox" role="switch" name="remember"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4L18 8" pathLength="1" /></svg></i></label>
+          <a href="#lupa">Lupa sandi?</a>
+        </div>
+        <button class="fms-async" type="submit" data-done="Berhasil" data-failed="Belum berhasil">
+          <svg class="fms-async-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <span class="fms-async-label">Masuk</span>
+          <span class="fms-async-spin" aria-hidden="true"></span>
+        </button>
+      </form>
+      <p class="auth-switch">Belum punya akun? <a href="#daftar">Daftar</a></p>
+      <!-- Sample accounts. Remove this block, together with seed.js, before going live. -->
+      <aside class="samples" aria-labelledby="judul-contoh">
+        <h2 id="judul-contoh">Akun contoh</h2>
+        <div>
+          <button type="button" data-sample="pemilik@blau.test">Pemilik<small>Semua menu, pakai kode OTP</small></button>
+          <button type="button" data-sample="kasir@blau.test">Kasir<small>Pesanan dan pelanggan</small></button>
+          <button type="button" data-sample="pelanggan@blau.test">Pelanggan<small>Pesanannya sendiri</small></button>
+        </div>
+      </aside>
+    </section>
+
+    <section data-step="daftar" aria-labelledby="judul-daftar" hidden>
+      <h1 id="judul-daftar" tabindex="-1">Buat akun</h1>
+      <p>Semua cucianmu tercatat di satu tempat.</p>
+      <!-- Remove this note once accounts live on a server. -->
+      <p class="sample-note">Halaman contoh: akunmu hanya tersimpan di browser ini. Jangan pakai kata sandi asli.</p>
+      <form id="form-daftar">
+        <p class="form-error" role="alert" hidden></p>
+        <div class="fms-field" data-field="name">
+          <input id="daftar-nama" name="name" placeholder=" " type="text" autocomplete="name" required minlength="3" maxlength="60" aria-describedby="daftar-nama-info">
+          <label for="daftar-nama">Nama lengkap</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <p id="daftar-nama-info" data-error="Tulis nama, minimal 3 huruf."></p>
+        </div>
+        <div class="fms-field" data-field="email">
+          <input id="daftar-email" name="email" placeholder=" " type="email" autocomplete="email" required aria-describedby="daftar-email-info">
+          <label for="daftar-email">Email</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <p id="daftar-email-info" data-error="Alamatnya belum lengkap. Contoh: rani@toko.id">Kode verifikasi dikirim ke sini.</p>
+        </div>
+        <div class="fms-field" data-field="phone">
+          <input id="daftar-wa" name="phone" placeholder=" " type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="daftar-wa-info">
+          <label for="daftar-wa">Nomor WhatsApp</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <p id="daftar-wa-info" data-error="Tulis nomor yang diawali 08."></p>
+        </div>
+        <div class="fms-pass" data-level="0" data-field="password">
+          <label for="daftar-sandi">Kata sandi</label>
+          <div class="fms-pass-box">
+            <input id="daftar-sandi" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" aria-describedby="daftar-sandi-info">
+            <button type="button" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="3" /><path class="fms-pass-slash" d="M4 4l16 16" pathLength="1" /></svg></button>
+          </div>
+          <div class="fms-pass-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <p id="daftar-sandi-info" role="status" data-error="Minimal 8 karakter, ada huruf dan angka.">Minimal 8 karakter, ada huruf dan angka.</p>
+        </div>
+        <button class="fms-async" type="submit" data-done="Kode dikirim" data-failed="Belum berhasil">
+          <svg class="fms-async-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <span class="fms-async-label">Buat akun</span>
+          <span class="fms-async-spin" aria-hidden="true"></span>
+        </button>
+      </form>
+      <p class="auth-switch">Sudah punya akun? <a href="#masuk">Masuk</a></p>
+    </section>
+
+    <section data-step="kode" aria-labelledby="judul-kode" hidden>
+      <h1 id="judul-kode" tabindex="-1">Cek emailmu</h1>
+      <p id="kode-info"></p>
+      <div class="fms-otp" id="otp">
+        <label for="kode-otp">Kode 6 angka</label>
+        <div class="fms-otp-box">
+          <input id="kode-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" aria-describedby="kode-otp-info">
+          <div class="fms-otp-cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <p id="kode-otp-info" role="status">Berlaku 10 menit.</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="fms-button" data-variant="soft" id="kirim-ulang">Kirim ulang</button>
+        <a class="fms-button" data-variant="outline" href="#masuk">Ganti email</a>
+      </div>
+    </section>
+
+    <section data-step="lupa" aria-labelledby="judul-lupa" hidden>
+      <h1 id="judul-lupa" tabindex="-1">Lupa sandi</h1>
+      <p>Tulis emailmu. Kalau terdaftar, kami kirim kode untuk membuat sandi baru.</p>
+      <form id="form-lupa">
+        <p class="form-error" role="alert" hidden></p>
+        <div class="fms-field" data-field="email">
+          <input id="lupa-email" name="email" placeholder=" " type="email" autocomplete="username" required aria-describedby="lupa-email-info">
+          <label for="lupa-email">Email</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <p id="lupa-email-info" data-error="Tulis alamat emailmu. Contoh: rani@toko.id"></p>
+        </div>
+        <button class="fms-async" type="submit" data-done="Terkirim" data-failed="Belum berhasil">
+          <svg class="fms-async-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <span class="fms-async-label">Kirim kode</span>
+          <span class="fms-async-spin" aria-hidden="true"></span>
+        </button>
+      </form>
+      <p class="auth-switch">Sudah ingat? <a href="#masuk">Masuk</a></p>
+    </section>
+
+    <section data-step="sandi" aria-labelledby="judul-sandi" hidden>
+      <h1 id="judul-sandi" tabindex="-1">Buat sandi baru</h1>
+      <p>Setelah disimpan, perangkat lain otomatis keluar.</p>
+      <form id="form-sandi">
+        <p class="form-error" role="alert" hidden></p>
+        <input type="text" name="email" autocomplete="username" hidden>
+        <div class="fms-pass" data-level="0" data-field="password">
+          <label for="sandi-baru">Kata sandi baru</label>
+          <div class="fms-pass-box">
+            <input id="sandi-baru" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" aria-describedby="sandi-baru-info">
+            <button type="button" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="3" /><path class="fms-pass-slash" d="M4 4l16 16" pathLength="1" /></svg></button>
+          </div>
+          <div class="fms-pass-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <p id="sandi-baru-info" role="status" data-error="Minimal 8 karakter, ada huruf dan angka.">Minimal 8 karakter, ada huruf dan angka.</p>
+        </div>
+        <button class="fms-async" type="submit" data-done="Tersimpan" data-failed="Belum berhasil">
+          <svg class="fms-async-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>
+          <span class="fms-async-label">Simpan dan masuk</span>
+          <span class="fms-async-spin" aria-hidden="true"></span>
+        </button>
+      </form>
+    </section>
+  </main>
+</div>
+
+<!-- Stands in for the visitor's inbox, because this project has no mail server. -->
+<div class="mail" id="surat" role="status" hidden></div>
+<div class="fms-toasts" role="status" aria-live="polite"></div>
+
+<script src="assets/fms/fms.js"></script>
+<script src="assets/js/hash.js"></script>
+<script src="assets/js/seed.js"></script>
+<script src="assets/js/garments.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/drum.js"></script>
+<script src="assets/js/auth.js"></script>
+</body>
+</html>
